@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Search Results</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <section>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html"
+            ><img src="Pictures/WASHOKU logo png-2.png" alt=""
+          /></a>
+        </div>
+        <ul>
+          <a href="index.html"><li>Home</li></a>
+          <a href="About.html"><li>About</li></a>
+          <a href="Gallery.html"><li>Gallery</li></a>
+          <a href="Reviews.html"><li>Reviews</li></a>
+          <a href="Contact.html"><li>Contact</li></a>
+        </ul>
+        <div class="icon">
+          <a href="#" id="search-icon"
+            ><img
+              class="icon-img"
+              src="Pictures/search-alt-2-svgrepo-com.svg"
+              alt="Search"
+          /></a>
+          <input
+            type="text"
+            id="search-box"
+            placeholder="Search..."
+            style="display: none"
+          />
+          <a href="favorites.html"
+            ><img class="icon-img" src="Pictures/heart-svgrepo-com.png" alt=""
+          /></a>
+          <a href="Login.html"
+            ><img
+              class="icon-img"
+              src="Pictures/profile-round-1342-svgrepo-com.svg"
+              alt=""
+          /></a>
+        </div>
+        <script src="script.js"></script>
+      </nav>
+    </section>
+    <br /><br /><br /><br />
+    <h1 id="search-h1">Search Results</h1>
+    <div id="results"></div>
+
+    <script>
+      // Get query from URL
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get("q")?.toLowerCase();
+
+      const resultsDiv = document.getElementById("results");
+
+      // Example pages to search through
+      const pages = [
+        {
+          title: "Bread & Veggies",
+          url: "BreadVeggies.html",
+          image: "Pictures/Bread&Veggies.jpg",
+        },
+        {
+          title: "Broiled Shrimp",
+          url: "Broiled Shrimp.html",
+          image: "Pictures/Brailed-shrimp.jpg",
+        },
+        {
+          title: "Cheesecake",
+          url: "Cheeeecake.html",
+          image: "Pictures/Cheesecake.png",
+        },
+        {
+          title: "Chocolate Cake",
+          url: "Chocolate cake.html",
+          image: "Pictures/Chocolate-cake.jpg",
+        },
+        {
+          title: "Italian Bread",
+          url: "Italian Bread.html",
+          image: "Pictures/Italina Bread.jpg",
+        },
+        {
+          title: "Jollof Rice",
+          url: "Jollof Rice.html",
+          image: "Pictures/Jollof-rice.png",
+        },
+        { title: "Kebabs", url: "Kebabs.html", image: "Pictures/STR-1.jpg" },
+        { title: "Kimbap", url: "Kimbap.html", image: "Pictures/KOR-9.jpg" },
+        {
+          title: "Korean BBQ",
+          url: "Korean BBQ.html",
+          image: "Pictures/KOR-3.jpg",
+        },
+        {
+          title: "Nigiri Sushi",
+          url: "Nigiri Sushi.html",
+          image: "Pictures/Nigiri-sushi.jpg",
+        },
+        { title: "Pizza", url: "Pizza.html", image: "Pictures/Cheesecake.png" },
+        {
+          title: "Quesadillas",
+          url: "Quesadillas.html",
+          image: "Pictures/Quesadias.jpg",
+        },
+        {
+          title: "Skittles",
+          url: "Skittles.html",
+          image: "Pictures/Skittles.jpg",
+        },
+        { title: "Steak", url: "Steak.html", image: "Pictures/AMR-1.jpg" },
+        { title: "Turkey", url: "Turkey.html", image: "Pictures/Turkey.jpg" },
+        {
+          title: "Vegetable Spam",
+          url: "Vegetable Spam.html",
+          image: "Pictures/KOR-7.jpg",
+        },
+        // add more recipes/pages here
+      ];
+
+      if (query) {
+        const filtered = pages.filter((page) =>
+          page.title.toLowerCase().includes(query)
+        );
+
+        if (filtered.length > 0) {
+          filtered.forEach((page) => {
+            const card = document.createElement("div");
+            card.classList.add("result-card");
+
+            const img = document.createElement("img");
+            img.src = page.image;
+            img.alt = page.title;
+
+            const link = document.createElement("a");
+            link.href = page.url;
+            link.textContent = page.title;
+
+            card.appendChild(img);
+            card.appendChild(link);
+            resultsDiv.appendChild(card);
+          });
+        } else {
+          resultsDiv.innerHTML = "<p>No results found.</p>";
+        }
+      }
+    </script>
+    <br /><br />
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-about">
+          <img
+            src="Pictures/WASHOKU logo png-2.png"
+            alt=""
+            class="footer-logo"
+          />
+          <h2>Washoku</h2>
+          <p>
+            At Washoku, we are passionate about bringing you the finest recipes
+            from around the world. Our collection features a diverse range of
+            dishes, from traditional African meals to modern Asian fusion and
+            classic Western cuisine.
+          </p>
+          <h3>Subscribe For Recipes</h3>
+          <form class="subscribe-form">
+            <input type="email" placeholder="Email Address" required />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Gallery.html">Gallery</a></li>
+            <li><a href="Reviews.html">Reviews</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+          </ul>
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#"
+              ><img src="Pictures/facebook-176-svgrepo-com.png" alt=""
+            /></a>
+            <a href="#"
+              ><img src="Pictures/instagram-svgrepo-com.png" alt=""
+            /></a>
+            <a href="#"
+              ><img src="Pictures/pintrest-svgrepo-com.png" alt=""
+            /></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy;Copyright Reserved</p>
+        <p>Created by SHALLIPOPI Industries</p>
+      </div>
+    </footer>
+  </body>
+</html>
